@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FAIL 2.4.2: page title is vague — "Form" gives no context -->
+<title>Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+
+<!--
+  FAIL 2.4.1: No skip link
+  FAIL 2.4.1: No navigation, no way back to main page
+  FAIL 2.2.2: Background animation cannot be paused (in CSS)
+-->
+
+<div class="form-card">
+
+  <!-- FAIL 1.3.1: Heading order starts at H4 — no H1, H2, H3 yet -->
+  <h4 class="fh4">Brookfield Council</h4>
+
+  <!-- FAIL 1.3.1: H2 used as visual subtitle after H4 -->
+  <h2 class="fh2">Get in touch with us</h2>
+
+  <!-- FAIL 1.3.1: Empty heading tag — no content at all -->
+  <h6 class="fh6-empty"></h6>
+
+  <!-- FAIL 3.3.2: Only * shown — no explanation of what * means
+       FAIL 1.4.3: Low contrast text (~1.8:1) -->
+  <p class="req-note">*</p>
+
+  <!--
+    FORM FAILURES:
+    1. aria-hidden="true" on the <form> — screen readers skip everything inside
+    2. tabindex="-1" on all inputs, selects, textareas, submit — keyboard cannot reach any field
+    3. No <label> elements — placeholder text only (disappears when typing)
+    4. No autocomplete attributes on any field
+    5. Radio buttons NOT in <fieldset>/<legend> — no group association
+    6. Vague placeholder instructions throughout
+    7. Vague, low-contrast error messages (not announced, not linked)
+    8. Submit button: tabindex="-1", inside aria-hidden parent, low-contrast
+  -->
+  <form action="#" method="post" aria-hidden="true" novalidate>
+
+    <!-- FAIL 1.3.1: H3 with <br> inside heading — mid-heading line break -->
+    <h3 class="fh3-br">Your<br>Details</h3>
+
+    <!-- Field 1: Name — placeholder only, no label, no autocomplete -->
+    <div class="fgroup">
+      <input
+        class="bad-field"
+        type="text"
+        placeholder="* Name"
+        tabindex="-1"
+      >
+      <!-- FAIL 1.4.3: Low-contrast hint (~1.7:1) -->
+      <p class="msg" id="err-name">Something is wrong.</p>
+    </div>
+
+    <!-- Field 2: Email — placeholder only, no label, no autocomplete -->
+    <div class="fgroup">
+      <input
+        class="bad-field"
+        type="text"
+        placeholder="* Email"
+        tabindex="-1"
+      >
+      <p class="msg" id="err-email">Please check this field.</p>
+    </div>
+
+    <!-- Field 3: Phone — placeholder only, no label -->
+    <div class="fgroup">
+      <input
+        class="bad-field"
+        type="text"
+        placeholder="Phone"
+        tabindex="-1"
+      >
+      <p class="field-hint">Optional</p>
+    </div>
+
+    <!-- Field 4: Address — placeholder only, no label, textarea -->
+    <div class="fgroup">
+      <!-- FAIL 1.3.1: H5 with <br> in heading, appears after H3 above — further disorder -->
+      <h5 class="fh5-br">Your<br>Address</h5>
+      <textarea
+        class="bad-field"
+        rows="3"
+        placeholder="* Address"
+        tabindex="-1"
+        style="resize:vertical;"
+      ></textarea>
+      <p class="field-hint">Include postcode</p>
+    </div>
+
+    <!-- Field 5: Radio buttons — NOT in fieldset/legend -->
+    <!-- FAIL 1.3.2: vague section label, low contrast -->
+    <p class="sec-sep">* Select one</p>
+    <!-- FAIL 1.3.1: no fieldset, no legend — radios have no group context -->
+    <!-- FAIL 4.1.2: each radio has no accessible name beyond visible label text
+         and that label has no programmatic association without <label for=""> -->
+    <div class="fgroup">
+      <div class="radio-wrap">
+        <!-- FAIL: tabindex="-1" on each radio -->
+        <!-- FAIL: input not associated with its text via for/id -->
+        <div class="radio-row"><input type="radio" name="dept" value="gen" tabindex="-1"> General query</div>
+        <div class="radio-row"><input type="radio" name="dept" value="hou" tabindex="-1"> Housing</div>
+        <div class="radio-row"><input type="radio" name="dept" value="pln" tabindex="-1"> Planning</div>
+        <div class="radio-row"><input type="radio" name="dept" value="bin" tabindex="-1"> Waste &amp; Recycling</div>
+        <div class="radio-row"><input type="radio" name="dept" value="oth" tabindex="-1"> Other</div>
+      </div>
+      <!-- FAIL 4.1.3: error not announced, not linked to input, vague message -->
+      <p class="msg" id="err-dept">Invalid.</p>
+    </div>
+
+    <!-- FAIL: Submit button
+         - tabindex="-1" — keyboard cannot reach it
+         - Entire form is aria-hidden so screen readers never see button
+         - Low contrast: gold on light grey (~2.9:1)
+         - No role, no aria-label beyond visible text -->
+    <button
+      type="submit"
+      class="bad-submit"
+      tabindex="-1"
+      onclick="
+        document.querySelectorAll('.msg').forEach(function(m){m.classList.add('show');});
+        return false;
+      "
+    >
+      Submit
+    </button>
+
+  </form>
+
+  <!-- FAIL 1.3.1: H3 appears at bottom of page — heading order:
+       H4 > H2 > H6(empty) > H3 > H5 > H3 — completely disordered
+       FAIL 1.4.3: low contrast text (~1.6:1) -->
+  <h3 class="form-footer-text">&#169; 2025 Brookfield Council</h3>
+
+  <!-- FAIL 2.4.1: No link back to home page, no navigation at all -->
+
+</div>
+
+<!-- No back-to-site link anywhere on this page -->
+</body>
+</html>

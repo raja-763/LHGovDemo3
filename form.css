@@ -1,0 +1,132 @@
+/* ================================================================
+   BROOKFIELD COUNCIL — CONTACT FORM STYLESHEET
+   Intentional WCAG failures for accessibility audit training
+================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ⚠️ FAIL 2.2.2 / 2.3.3 — Unpauseable animated background */
+@keyframes formBg {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1) translateY(0);   opacity: .08; }
+  50%       { transform: scale(1.08) translateY(-35px); opacity: .14; }
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d1a30, #1d5799, #1a2744, #0d2a4a);
+  background-size: 400% 400%;
+  animation: formBg 16s ease infinite;    /* ⚠️ FAIL: no pause control */
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px; position: relative; overflow: hidden;
+}
+
+/* ⚠️ FAIL: cannot be paused — vestibular risk */
+body::before, body::after {
+  content: ''; position: fixed; border-radius: 50%;
+  background: rgba(196,161,51,.12); pointer-events: none;
+  animation: pulse 11s ease-in-out infinite;
+}
+body::before { width: 520px; height: 520px; top: -220px; left: -200px; }
+body::after  { width: 380px; height: 380px; bottom: -160px; right: -130px; animation-delay: -5s; animation-duration: 14s; }
+
+/* ⚠️ FAIL 2.4.7 — near-invisible focus indicator */
+*:focus {
+  outline: 1px dotted rgba(255,255,255,.12) !important;
+  outline-offset: 0 !important;
+}
+
+/* Form card */
+.form-card {
+  background: #fff; border-radius: 8px; width: 100%; max-width: 540px;
+  padding: 38px 34px; box-shadow: 0 24px 80px rgba(0,0,0,.55); position: relative; z-index: 1;
+}
+
+/* ⚠️ FAIL 2.4.1 — no way back to main page (no nav, no link) */
+/* ⚠️ FAIL 2.4.2 — page title in HTML is just "Form" */
+
+/* ⚠️ FAIL 1.3.1 — heading order: H4 → H2 → H6(empty) → H3 → H5 */
+.fh4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 700; color: #1a2744; margin-bottom: 3px; }
+.fh2 { font-family: 'Playfair Display', Georgia, serif; font-size: .88rem; font-weight: 400; color: #999; margin-bottom: 18px; }
+.fh6-empty { font-size: 1rem; color: #1a2744; min-height: 1.2em; margin-bottom: 6px; }
+/* ⚠️ FAIL 1.3.1 — heading with <br> in it (in HTML) */
+.fh3-br { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: #1a2744; margin-bottom: 10px; line-height: 1.2; }
+.fh5-br { font-family: 'Playfair Display', Georgia, serif; font-size: .95rem; color: #1a2744; margin-bottom: 8px; line-height: 1.2; }
+
+/* ⚠️ FAIL — only * with no explanation, low contrast */
+.req-note {
+  font-size: .75rem;
+  color: #bbbbbb;        /* ~1.8:1 FAIL */
+  margin-bottom: 18px;
+}
+
+/* ⚠️ FAIL — vague section separator, low contrast */
+.sec-sep {
+  font-size: .78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #cccccc;        /* ~1.6:1 FAIL */
+  border-bottom: 1px solid #eee; padding-bottom: 5px; margin: 18px 0 12px;
+}
+
+.fgroup { margin-bottom: 16px; }
+
+/* ⚠️ FAIL 3.3.2 — no <label>, placeholder only */
+/* ⚠️ FAIL 1.3.5 — no autocomplete attributes */
+/* ⚠️ FAIL 2.1.1 — tabindex="-1" makes inputs keyboard-inaccessible */
+.bad-field {
+  width: 100%; padding: 11px 13px;
+  border: 1px solid #ddd; border-radius: 4px;
+  font-family: inherit; font-size: .93rem; color: #333;
+  background: #fafafa; transition: border-color .15s;
+}
+.bad-field:focus { border-color: #c4a133; }
+.bad-field::placeholder { color: #b0b0b0; }
+
+/* ⚠️ FAIL — vague low-contrast hint */
+.field-hint {
+  font-size: .73rem;
+  color: #c8c8c8;        /* ~1.7:1 FAIL */
+  margin-top: 3px;
+}
+
+/* ⚠️ FAIL 1.3.1 — radios not in fieldset/legend */
+.radio-wrap {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 11px; background: #f9f9f9; border: 1px solid #eee; border-radius: 4px;
+}
+.radio-row {
+  display: flex; align-items: center; gap: 7px;
+  font-size: .86rem;
+  color: #aaaaaa;        /* ⚠️ ~2.3:1 FAIL */
+  cursor: pointer;
+}
+.radio-row input[type="radio"] { width: 13px; height: 13px; accent-color: #c4a133; }
+
+/* ⚠️ FAIL — submit: low contrast, no accessible name beyond text, tabindex=-1 */
+.bad-submit {
+  width: 100%; margin-top: 6px; padding: 11px;
+  background: #f0f0f0;
+  color: #c4a133;        /* gold on light grey ~2.9:1 FAIL */
+  border: 1px solid #e0e0e0; border-radius: 4px;
+  font-family: inherit; font-size: .93rem; font-weight: 600; cursor: pointer;
+}
+.bad-submit:hover { background: #e8e8e8; }
+
+/* ⚠️ FAIL — error/success messages: vague, low contrast, not announced */
+.msg {
+  font-size: .78rem; margin-top: 5px;
+  color: #cccccc;        /* ~1.6:1 FAIL */
+  display: none;
+}
+.msg.show { display: block; }
+
+/* ⚠️ FAIL — footer text at bottom: low-contrast, H3 out of order */
+.form-footer-text {
+  font-size: .76rem; text-align: center; margin-top: 22px;
+  color: #cccccc;        /* ~1.6:1 FAIL */
+}

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brookfield Council — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Animating background — FAIL 2.2.2/2.3.3: cannot be paused -->
+<div class="bg-anim" aria-hidden="true"></div>
+
+<!-- NO SKIP LINK — FAIL 2.4.1 (intentional) -->
+
+<!-- UTILITY BAR -->
+<div class="util-bar">
+  <div class="util-inner">
+    <div>
+      <a href="#">Accessibility</a>
+      <a href="#">Language / Iaith</a>
+      <a href="#">Contact</a>
+      <a href="#">Site Map</a>
+    </div>
+    <div>
+      <span id="ticker" aria-hidden="true" style="font-style:italic;margin-right:14px;"></span>
+      <a href="#">Staff Login</a>
+      <a href="#">Emergency Alerts</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="hdr-inner">
+    <a href="index.html" class="brand" aria-label="Brookfield Council — Home">
+      <svg class="brand-seal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="58" fill="#0d1a30" stroke="#c4a133" stroke-width="4"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#c4a133" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="60" r="40" fill="#1a2744"/>
+        <polygon points="60,22 65,35 79,35 68,43 72,57 60,49 48,57 52,43 41,35 55,35" fill="#c4a133" opacity=".92"/>
+        <text x="60" y="72" text-anchor="middle" fill="#c4a133" font-size="6" font-weight="bold" font-family="Georgia,serif" letter-spacing="1">BROOKFIELD</text>
+        <text x="60" y="80" text-anchor="middle" fill="#c4a133" font-size="5" font-family="Georgia,serif" letter-spacing=".5">COUNCIL</text>
+        <text x="60" y="95" text-anchor="middle" fill="#c4a133" font-size="4.5" font-family="Georgia,serif">EST. 1852</text>
+      </svg>
+      <div>
+        <span class="brand-name">Brookfield Council</span>
+        <span class="brand-tag">Official Council Website</span>
+      </div>
+    </a>
+    <form class="hdr-search" role="search">
+      <label class="sr-only" for="s-q">Search Brookfield Council</label>
+      <input type="search" id="s-q" placeholder="Search services, news, departments&#8230;">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<!-- ================================================================
+     PRIMARY NAVIGATION
+     FAILURES:
+     ① No skip link (above)
+     ② All 8 menu items link to real landing pages
+     ③ Chevrons: SVG icons, opacity 0 until parent hovered (CSS)
+        tabindex="-1" in HTML — keyboard can never reach them
+     ④ No aria-expanded, no aria-haspopup on any element
+     ⑤ Bad ARIA: aria-label="main menu" on ul (redundant/wrong)
+     ⑥ Keyboard trap in every submenu (Escape blocked, Tab wraps)
+     ⑦ "Media" item — closing submenu sends focus to footer trap
+     ⑧ Focus indicator nearly invisible (inherited from *:focus)
+================================================================ -->
+<div class="primary-nav">
+  <div class="nav-wrap">
+    <nav aria-label="Primary navigation">
+      <!-- FAIL: aria-label on ul is wrong; role="menubar" misused -->
+      <ul class="nav-list" aria-label="main menu">
+
+        <!-- HOME — link only, no submenu -->
+        <li class="nav-item">
+          <a href="index.html" class="nav-link active">Home</a>
+        </li>
+
+        <!-- DEPARTMENTS -->
+        <li class="nav-item">
+          <a href="departments.html" class="nav-link">Departments</a>
+          <!-- FAIL: tabindex="-1" keyboard cannot reach chevron -->
+          <!-- FAIL: aria-hidden="true" hides from AT but that means AT users lose all submenu access -->
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <!-- FAIL: No role="menu", no aria-label on submenu list -->
+          <ul class="submenu">
+            <li><a href="departments.html">All Departments</a></li>
+            <li><a href="departments.html">Planning &amp; Development</a></li>
+            <li><a href="departments.html">Housing Services</a></li>
+            <li><a href="departments.html">Environmental Health</a></li>
+            <li><a href="departments.html">Licensing</a></li>
+            <li><a href="departments.html">Legal &amp; Democratic Services</a></li>
+          </ul>
+        </li>
+
+        <!-- MAKE US YOUR HOME -->
+        <li class="nav-item">
+          <a href="residents.html" class="nav-link">Make Us Your Home</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="residents.html">New Resident Guide</a></li>
+            <li><a href="residents.html">Council Tax Registration</a></li>
+            <li><a href="residents.html">School Admissions</a></li>
+            <li><a href="residents.html">Parking Permits</a></li>
+            <li><a href="residents.html">Benefits &amp; Support</a></li>
+          </ul>
+        </li>
+
+        <!-- ACTIVITIES -->
+        <li class="nav-item">
+          <a href="activities.html" class="nav-link">Activities</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="activities.html">Parks &amp; Green Spaces</a></li>
+            <li><a href="activities.html">Leisure Centres</a></li>
+            <li><a href="activities.html">Libraries</a></li>
+            <li><a href="activities.html">Arts &amp; Culture</a></li>
+            <li><a href="activities.html">Youth Programmes</a></li>
+            <li><a href="activities.html">Senior Activities</a></li>
+          </ul>
+        </li>
+
+        <!-- CALENDARS -->
+        <li class="nav-item">
+          <a href="calendars.html" class="nav-link">Calendars</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="calendars.html">Full Council Meetings</a></li>
+            <li><a href="calendars.html">Planning Committee</a></li>
+            <li><a href="calendars.html">Community Events</a></li>
+            <li><a href="calendars.html">Bank Holiday Closures</a></li>
+            <li><a href="calendars.html">Bin Collection Calendar</a></li>
+          </ul>
+        </li>
+
+        <!-- GOVERNMENT -->
+        <li class="nav-item">
+          <a href="government.html" class="nav-link">Government</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="government.html">Elected Councillors</a></li>
+            <li><a href="government.html">Council Leader</a></li>
+            <li><a href="government.html">Agendas &amp; Minutes</a></li>
+            <li><a href="government.html">Decisions Register</a></li>
+            <li><a href="government.html">Constitution &amp; Policies</a></li>
+          </ul>
+        </li>
+
+        <!-- HOW DO I -->
+        <li class="nav-item">
+          <a href="howdoi.html" class="nav-link">How Do I&#8230;</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="howdoi.html">Pay Council Tax Online</a></li>
+            <li><a href="howdoi.html">Report a Pothole</a></li>
+            <li><a href="howdoi.html">Apply for Planning Permission</a></li>
+            <li><a href="howdoi.html">Register to Vote</a></li>
+            <li><a href="howdoi.html">Apply for a Blue Badge</a></li>
+            <li><a href="howdoi.html">Request Public Records</a></li>
+          </ul>
+        </li>
+
+        <!-- ABOUT -->
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">About</a>
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="about.html">About Brookfield</a></li>
+            <li><a href="about.html">History &amp; Heritage</a></li>
+            <li><a href="about.html">Accessibility Statement</a></li>
+          </ul>
+        </li>
+
+        <!-- MEDIA — TRAP MENU: closing sends focus to footer -->
+        <li class="nav-item trap-item">
+          <a href="media.html" class="nav-link">Media</a>
+          <!-- FAIL: closing this submenu via JS sends focus to footer trap anchor -->
+          <button class="chev" tabindex="-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="media.html">Press Releases</a></li>
+            <li><a href="media.html">Photo Library</a></li>
+            <li><a href="media.html">Media Contacts</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- BREADCRUMBS — multiple failures (see CSS) -->
+<div class="bc-bar">
+  <div class="bc-inner">
+    <!-- FAIL: div not <nav aria-label="Breadcrumb">
+         FAIL: no <ol>; separators inside links via ::after; no aria-current -->
+    <div class="bc">
+      <a href="index.html">Home</a>
+      <a href="departments.html">Departments</a>
+      <a href="departments.html">Housing Services</a>
+      <a href="#" class="cur">Affordable Housing Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div class="alert" role="region" aria-label="Important notices">
+  <div class="alert-in">
+    <span aria-hidden="true">&#9888;</span>
+    <div><strong>Council Offices Closed 26 May</strong> &#8212; Bank Holiday. Emergency line: 0800-BFC-HELP.
+    <a href="#" style="margin-left:8px;color:#5c4800;font-weight:700;">Holiday schedule &#8594;</a></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-hdg">
+  <div class="hero-orb a" aria-hidden="true"></div>
+  <div class="hero-orb b" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <!-- FAIL 1.3.1: heading order H1 (brand) → H3 here, skips H2 -->
+    <h3 id="hero-hdg">Serving Brookfield Since 1852</h3>
+    <p>We deliver essential services, maintain your neighbourhood, and work with residents to build a greener, fairer Brookfield for everyone.</p>
+    <div class="hero-ctas">
+      <a href="howdoi.html" class="btn-gold">Find Your Services</a>
+      <a href="government.html" class="btn-ghost">2025 Budget &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT + SIDEBAR -->
+<div class="page-main">
+  <main id="main">
+
+    <!-- CAROUSEL -->
+    <section class="carousel-sec">
+      <!-- FAIL 1.3.1: H5 here — order so far: H1 → H3 → H5 -->
+      <h5 class="sh">Featured News &amp; Announcements</h5>
+      <div class="carousel-wrap">
+        <div class="news-carousel">
+          <div><div class="slide s1"><div class="slide-pat"></div><div class="slide-cap"><span class="slide-tag">Infrastructure</span><h2>Oak Street Bridge Repair Complete — Road Re-Opens</h2><p>After 3 weeks of emergency repairs the bridge is fully open to traffic. Footpath widening follows in July.</p><a href="#">Full update &#8594;</a></div></div></div>
+          <div><div class="slide s2"><div class="slide-pat"></div><div class="slide-cap"><span class="slide-tag">Environment</span><h2>Nature Reserve Phase 2 Opens with 3.4 Miles of New Trail</h2><p>The new route links the Meadows car park to the Botanical Gardens through ancient woodland.</p><a href="#">Explore the map &#8594;</a></div></div></div>
+          <div><div class="slide s3"><div class="slide-pat"></div><div class="slide-cap"><span class="slide-tag">Public Safety</span><h2>Mental Health Co-Response Teams Launch Across Borough</h2><p>Trained clinicians now accompany officers on mental health callouts in all 12 wards from 1 June.</p><a href="#">Read more &#8594;</a></div></div></div>
+          <div><div class="slide s4"><div class="slide-pat"></div><div class="slide-cap"><span class="slide-tag">Finance</span><h2>2025&#8211;26 Budget Approved: Tax Frozen for Second Year</h2><p>&#163;218M budget boosts mental health by 20%, adds 35 library hours weekly and expands cycling infrastructure.</p><a href="#">Budget documents &#8594;</a></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="svc-sec">
+      <!-- FAIL 1.3.1: H6 — order: H1 → H3 → H5 → H6 -->
+      <h6 class="sh">Top Council Services</h6>
+      <div class="svc-grid">
+        <a href="howdoi.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#127968;</span><h3>Housing</h3><p>Apply, register &amp; renew tenancies</p></a>
+        <a href="howdoi.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#128663;</span><h3>Parking</h3><p>Permits, fines &amp; residents&#39; zones</p></a>
+        <a href="howdoi.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#128499;</span><h3>Elections</h3><p>Register, polling stations, results</p></a>
+        <a href="howdoi.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#127959;</span><h3>Planning</h3><p>Apply, track &amp; comment on plans</p></a>
+        <a href="howdoi.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#128179;</span><h3>Pay Online</h3><p>Council tax, rent, sundry debts</p></a>
+        <a href="contact.html" class="svc-card"><span class="svc-icon" aria-hidden="true">&#128226;</span><h3>Contact Us</h3><p>Send a message to the council</p></a>
+      </div>
+    </section>
+
+    <!-- IMAGES — filename as alt text (WCAG 1.1.1 failure) -->
+    <section class="img-sec">
+      <!-- FAIL 1.3.1: H2 appears after H6 — chaotic order: H1>H3>H5>H6>H2 -->
+      <h2 class="sh">Brookfield in Pictures</h2>
+      <div class="img-row">
+        <!-- FAIL 1.1.1: alt = raw camera filename -->
+        <div class="img-box ib1" role="img" aria-label="DSC_00482_final_USE_THIS_ONE.jpg"><span aria-hidden="true">&#127963;</span></div>
+        <!-- FAIL 1.1.1: alt = generic word "image" -->
+        <div class="img-box ib2" role="img" aria-label="image"><span aria-hidden="true">&#127795;</span></div>
+        <!-- FAIL 1.1.1: alt = underscore filename with version number -->
+        <div class="img-box ib3" role="img" aria-label="park_trail_v3_FINAL_approved_compressed.jpg"><span aria-hidden="true">&#128693;</span></div>
+      </div>
+    </section>
+
+    <!-- LOW CONTRAST BLOCK -->
+    <section class="lc-sec">
+      <!-- FAIL 1.3.1: H4 appears here — order now H1>H3>H5>H6>H2>H4 -->
+      <h4 class="sh">Community Updates</h4>
+      <div class="lc-box">
+        <p class="lc1">Recycling collections move to Tuesdays from 1 June &#8212; check your postcode at brookfield.gov/bins <em>(grey on white: ~2.3:1 — fails 4.5:1)</em></p>
+        <p><span class="lc2">Bank Holiday closure: 26 May all offices shut</span> <span style="font-size:.73rem;color:#bbb;">(light grey on lighter grey: ~1.4:1)</span></p>
+        <p><span class="lc3">Senior Centre open day &#8212; Thursday 29 May, 10am&#8211;2pm</span> <span style="font-size:.73rem;color:#bbb;">(gold on cream: ~2.8:1)</span></p>
+        <p class="lc4">Budget consultation: have your say at brookfield.gov/budget before 15 June <em>(periwinkle on white: ~3.1:1)</em></p>
+      </div>
+    </section>
+
+    <!-- DRAG AND DROP — mouse only -->
+    <section class="drag-sec">
+      <!-- FAIL: continues chaotic heading order -->
+      <h3 class="sh">My Action List</h3>
+      <p class="drag-note">Drag to reorder. (No keyboard or switch access alternative provided.)</p>
+      <ul class="drag-list" id="drag-list">
+        <li class="drag-item" draggable="true"><span class="drag-handle" aria-hidden="true">&#10783;</span><span class="drag-label">Renew parking permit</span><span class="drag-badge u">Urgent</span></li>
+        <li class="drag-item" draggable="true"><span class="drag-handle" aria-hidden="true">&#10783;</span><span class="drag-label">Submit planning comment</span><span class="drag-badge">Pending</span></li>
+        <li class="drag-item" draggable="true"><span class="drag-handle" aria-hidden="true">&#10783;</span><span class="drag-label">Register for garden waste</span><span class="drag-badge">Pending</span></li>
+        <li class="drag-item" draggable="true"><span class="drag-handle" aria-hidden="true">&#10783;</span><span class="drag-label">Pay council tax Q2</span><span class="drag-badge u">Urgent</span></li>
+        <li class="drag-item" draggable="true"><span class="drag-handle" aria-hidden="true">&#10783;</span><span class="drag-label">Book leisure centre induction</span><span class="drag-badge d">Done</span></li>
+      </ul>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news-sec">
+      <h4 class="sh">Latest News</h4>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span class="mo">May</span><span class="dy">21</span></div>
+          <div class="news-body">
+            <span class="ntag ps">Public Safety</span>
+            <h3><a href="#">Mental Health Co-Response Teams Begin Joint Patrols with Police</a></h3>
+            <p>Clinicians attend mental health callouts alongside officers, cutting unnecessary A&amp;E admissions by an estimated 35%.</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span class="mo">May</span><span class="dy">18</span></div>
+          <div class="news-body">
+            <span class="ntag en">Environment</span>
+            <h3><a href="#">Brookfield Nature Reserve Corridor Gains Protected Status</a></h3>
+            <p>The 12-mile corridor adds 3.4 miles of new trail and protects rare wetland habitat under the new Borough Conservation Order.</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span class="mo">May</span><span class="dy">15</span></div>
+          <div class="news-body">
+            <span class="ntag fi">Finance</span>
+            <h3><a href="#">Council Tax Bills Dispatched &#8212; Appeal Deadline is 30 June</a></h3>
+            <p>Residents who believe their 2025 valuation is incorrect must file a formal appeal by 30 June via the online portal.</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span class="mo">May</span><span class="dy">12</span></div>
+          <div class="news-body">
+            <span class="ntag cm">Community</span>
+            <h3><a href="#">Free Summer Meals at 22 Sites from 9 June &#8212; No Booking Needed</a></h3>
+            <p>Children under 18 can access free hot meals at leisure centres, libraries and community halls across the borough weekdays.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOCIAL FEED — infinite scroll -->
+    <section class="feed-sec">
+      <!-- FAIL 1.3.1: empty heading then H5 — continuing chaos -->
+      <h2 class="sh"></h2>
+      <h5 class="sh">@BrookfieldCouncil &#8212; Social Feed</h5>
+      <div class="social-feed" id="social-feed" role="feed" aria-label="Brookfield Council social media posts"></div>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside aria-label="Council tools and resources">
+    <div class="sidebar">
+
+      <div class="widget">
+        <div class="wtitle">Quick Links</div>
+        <div class="wbody">
+          <ul class="qlinks">
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Pay Council Tax Online</a></li>
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Report a Pothole</a></li>
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Apply for Planning Permission</a></li>
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Job Vacancies</a></li>
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Freedom of Information</a></li>
+            <li><a href="#"><span class="arr" aria-hidden="true">&#8250;</span> Agendas &amp; Minutes</a></li>
+            <li><a href="contact.html"><span class="arr" aria-hidden="true">&#8250;</span> Contact Us (Form)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="wtitle">Key Contacts</div>
+        <div class="wbody">
+          <div class="emg-block"><span class="ph">999</span><small>Police &#183; Fire &#183; Ambulance</small></div>
+          <ul class="clist">
+            <li><span>Non-emergency police</span><a href="tel:101">101</a></li>
+            <li><span>Council switchboard</span><a href="tel:01234567890">01234 567890</a></li>
+            <li><span>Out-of-hours</span><a href="tel:08001234567">0800 123 4567</a></li>
+            <li><span>Mental health crisis</span><a href="tel:116123">116 123</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="wtitle">May 2025</div>
+        <div class="wbody">
+          <div class="cal-hdr">
+            <button style="background:none;border:none;cursor:pointer;color:#1a2744;font-weight:700;font-size:1rem;" aria-label="Previous month">&#8249;</button>
+            <span>May 2025</span>
+            <button style="background:none;border:none;cursor:pointer;color:#1a2744;font-weight:700;font-size:1rem;" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cdl">Su</div><div class="cdl">Mo</div><div class="cdl">Tu</div><div class="cdl">We</div><div class="cdl">Th</div><div class="cdl">Fr</div><div class="cdl">Sa</div>
+            <div class="cd em"></div><div class="cd em"></div><div class="cd em"></div><div class="cd">1</div><div class="cd ev">2</div><div class="cd">3</div><div class="cd">4</div>
+            <div class="cd">5</div><div class="cd">6</div><div class="cd">7</div><div class="cd">8</div><div class="cd">9</div><div class="cd ev">10</div><div class="cd">11</div>
+            <div class="cd">12</div><div class="cd">13</div><div class="cd">14</div><div class="cd">15</div><div class="cd ev">16</div><div class="cd">17</div><div class="cd">18</div>
+            <div class="cd">19</div><div class="cd ev">20</div><div class="cd t">21</div><div class="cd">22</div><div class="cd">23</div><div class="cd">24</div><div class="cd">25</div>
+            <div class="cd ev">26</div><div class="cd">27</div><div class="cd">28</div><div class="cd">29</div><div class="cd ev">30</div><div class="cd">31</div><div class="cd em"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="wtitle">Residents&#39; Poll</div>
+        <div class="wbody">
+          <p class="poll-q">What is your top priority for Brookfield?</p>
+          <div class="poll-o"><div class="poll-l"><span>Roads &amp; transport</span><span>41%</span></div><div class="poll-bg"><div class="poll-f" data-w="41%"></div></div></div>
+          <div class="poll-o"><div class="poll-l"><span>Housing affordability</span><span>29%</span></div><div class="poll-bg"><div class="poll-f g" data-w="29%"></div></div></div>
+          <div class="poll-o"><div class="poll-l"><span>Green spaces</span><span>19%</span></div><div class="poll-bg"><div class="poll-f" data-w="19%"></div></div></div>
+          <div class="poll-o"><div class="poll-l"><span>Digital services</span><span>11%</span></div><div class="poll-bg"><div class="poll-f g" data-w="11%"></div></div></div>
+          <p class="poll-t">2,104 responses &#183; Closes 1 June</p>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+</div>
+
+<!-- BACK TO TOP — FAIL 2.4.3: visual scroll only, focus stays at button -->
+<div style="text-align:center;padding:14px 0 6px;">
+  <button class="btt" id="btt-btn">&#8679; Back to Top</button>
+</div>
+
+<!-- Footer focus-trap anchor — "Media" submenu close dumps focus here -->
+<span id="ft-trap" aria-hidden="true"></span>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="ft-top">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <svg width="52" height="52" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="60" r="58" fill="#0d1a30" stroke="#c4a133" stroke-width="4"/>
+          <circle cx="60" cy="60" r="40" fill="#1a2744"/>
+          <polygon points="60,22 65,35 79,35 68,43 72,57 60,49 48,57 52,43 41,35 55,35" fill="#c4a133" opacity=".92"/>
+        </svg>
+        <div style="color:#ccc;font-weight:700;font-size:.93rem;margin:9px 0 3px;">Brookfield Council</div>
+        <div style="font-size:.73rem;color:#777;">The Guildhall, Brookfield, BF1 1AA</div>
+        <div style="font-size:.73rem;color:#777;margin-top:2px;">Tel: 01234 567890 &#183; Minicom: 01234 567891</div>
+        <p>Brookfield Council is committed to making all digital services accessible to every resident.</p>
+        <div class="soc-links" aria-label="Social media">
+          <a href="#" class="soc-link" aria-label="Twitter/X">x</a>
+          <a href="#" class="soc-link" aria-label="Facebook">f</a>
+          <a href="#" class="soc-link" aria-label="Instagram">&#128247;</a>
+          <a href="#" class="soc-link" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="soc-link" aria-label="LinkedIn">in</a>
+        </div>
+        <div class="partner-logos" aria-label="Accreditations">
+          <div class="part-logo">LGA Member</div>
+          <div class="part-logo">Investors in People</div>
+          <div class="part-logo">ISO 27001</div>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h4>Departments</h4>
+        <ul class="ft-links">
+          <li><a href="departments.html">Planning &amp; Development</a></li>
+          <li><a href="departments.html">Housing Services</a></li>
+          <li><a href="departments.html">Environmental Health</a></li>
+          <li><a href="departments.html">Licensing</a></li>
+          <li><a href="departments.html">Legal Services</a></li>
+          <li><a href="departments.html">Finance</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Online Services</h4>
+        <ul class="ft-links">
+          <li><a href="#">Pay Council Tax</a></li>
+          <li><a href="#">Parking Permits</a></li>
+          <li><a href="#">Planning Applications</a></li>
+          <li><a href="#">Benefits Calculator</a></li>
+          <li><a href="#">Report an Issue</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Council Information</h4>
+        <ul class="ft-links">
+          <li><a href="government.html">Elected Councillors</a></li>
+          <li><a href="#">Agendas &amp; Minutes</a></li>
+          <li><a href="#">Constitution</a></li>
+          <li><a href="#">Annual Report</a></li>
+          <li><a href="#">FOI Requests</a></li>
+          <li><a href="#">Jobs &amp; Careers</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-bot-in">
+      <div>&#169; 2025 Brookfield Council. All rights reserved.</div>
+      <div>
+        <a href="#">Privacy Notice</a> &nbsp;|&nbsp;
+        <a href="#">Accessibility Statement</a> &nbsp;|&nbsp;
+        <a href="#">Cookies</a> &nbsp;|&nbsp;
+        <a href="#">Disclaimer</a> &nbsp;|&nbsp;
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
