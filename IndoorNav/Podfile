@@ -1,0 +1,7 @@
+platform :ios, '15.0'
+use_frameworks!
+
+target 'IndoorNav' do
+  pod 'ARCore/CloudAnchors', '~> 1.44'
+  pod 'ARCore/Geospatial', '~> 1.44'
+end
