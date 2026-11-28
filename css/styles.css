@@ -226,7 +226,7 @@ body {
 .btn-ghost:hover { border-color: #fff; }
 
 /* ── MAIN LAYOUT ─────────────────────────────────────────────── */
-.page-main { max-width: 1280px; margin: 0 auto; padding: 38px 24px; display: grid; grid-template-columns: 1fr 310px; gap: 38px; align-items: start; }
+.page-main { max-width: 1280px; margin: 0 auto; padding: 38px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 38px; align-items: start; }
 
 /* Section headings — all same visual style, wrong levels in HTML */
 .sh { font-family: var(--serif); font-size: 1.38rem; font-weight: 700; color: var(--navy); margin-bottom: 15px; padding-bottom: 9px; border-bottom: 2px solid var(--gold); }
